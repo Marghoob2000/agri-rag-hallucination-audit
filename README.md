@@ -1,7 +1,5 @@
 # Hallucination detection in agricultural RAG
 
-Code, benchmark and results for the MS thesis and preprint *Hallucination Detection in Agricultural Retrieval-Augmented Language Models: An Implementation Audit of Logit-Based, NLI-Based, and Mechanistic Verification* (Syed Marghoob Ahmad and Absaar Ul Jabbar, National University of Sciences and Technology (NUST), Islamabad).
-
 The project runs one hybrid retrieval-augmented generation (RAG) pipeline over a corpus of cotton agronomy and irrigation documents. It audits the generated answers with three hallucination detectors:
 
 | Auditor | Signal | Notebook |
