@@ -1,0 +1,18 @@
+# Packages installed by the notebooks' first cell. Versions were not pinned
+# in the original Colab runs; pin them here once you have a working setup.
+torch
+transformers
+accelerate
+rank_bm25
+nltk
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-huggingface
+sentence-transformers
+faiss-cpu
+pypdf
+seaborn
+matplotlib
+pandas
+numpy

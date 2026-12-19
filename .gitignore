@@ -1,0 +1,38 @@
+# Secrets: never commit cloud credentials or tokens
+Credentials/
+credentials/
+*credentials*.json
+*service-account*.json
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
+.env
+.env.*
+
+# Source corpus (third-party documents, not redistributed; see data/README.md)
+Dataset2/
+data/corpus/
+
+# Working files the pipelines create at run time
+benchmark/
+pipelines/*/benchmark/
+pipelines/*/thesis_rag_benchmark_*.json
+pipelines/*/*_evaluation_charts.png
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Model caches
+.cache/
+hf_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
