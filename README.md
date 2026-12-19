@@ -41,13 +41,43 @@ pip install -r requirements.txt
 
 The generator is `LiquidAI/LFM2.5-1.2B-Thinking`, which needs a recent `transformers`. A CUDA GPU is recommended. The code falls back to the CPU (in FP32), which is slow.
 
-The source documents are not included in this repository (see [`data/README.md`](data/README.md)). Rebuild them as `Dataset2/files/*.txt` and `Dataset2/outputs/*.pdf`.
+## Getting the source corpus
+
+The retrieval corpus (`Dataset2/`) is **not** in this repository. Most of its 30 PDFs are papers, extension bulletins and books published by third parties under their own copyright, so they cannot be redistributed in a public repo. [`data/README.md`](data/README.md) lists every file with its size, page count and checksum.
+
+You can get the corpus in either of two ways:
+
+1. **Ask for access.** Open an issue on this repository and the authors can share the corpus privately for research use.
+2. **Rebuild it.** Collect the documents listed in `data/README.md` and arrange them as:
+
+   ```
+   Dataset2/
+   ├── files/     # 8 plain-text notes (.txt)
+   └── outputs/   # 30 PDF documents
+   ```
+
+   Compare the SHA-256 prefixes with the manifest to confirm that you have the same files.
 
 ## Running
 
-**On Colab:** open a notebook, put `Dataset2/` in `MyDrive/`, upload `data/qa_dataset.json` to `/content/`, and run every cell. Each notebook writes its modules, runs the benchmark and draws the charts.
+### On Google Colab (how the thesis runs were done)
 
-**Locally:** run a pipeline from inside its folder, pointing it at the corpus and the benchmark:
+1. **Upload the corpus to Google Drive.** In [Google Drive](https://drive.google.com), open *My Drive*, choose **New → Folder upload**, and upload your `Dataset2` folder. It must sit directly in *My Drive*, so that the PDFs end up in `My Drive/Dataset2/outputs/` and the text files in `My Drive/Dataset2/files/`. The notebooks read the corpus from `/content/drive/MyDrive/Dataset2`.
+2. **Open a notebook in Colab.** Go to [colab.research.google.com](https://colab.research.google.com), choose **File → Open notebook → GitHub**, paste this repository's URL, and pick one of the files in `notebooks/`.
+3. **Select a GPU.** Choose **Runtime → Change runtime type → T4 GPU** (or better).
+4. **Run the first two cells.** The first installs the packages. The second mounts Google Drive; approve the access prompt.
+5. **Add the benchmark file.** The notebooks expect it at `/content/qa_dataset.json`. Add a new cell after the Drive mount and run:
+
+   ```python
+   !wget -q https://raw.githubusercontent.com/Marghoob2000/agri-rag-hallucination-audit/main/data/qa_dataset.json -O /content/qa_dataset.json
+   ```
+
+   Colab clears `/content` when the runtime restarts, so run this cell again after every restart. If the file is missing, the experiment script writes a one-question sample benchmark there and runs on that instead.
+6. **Run the remaining cells in order.** Each notebook writes its modules, runs the 1,002-question benchmark, saves `thesis_rag_benchmark_<method>.json`, and draws the charts. Download the results from the Colab file browser, or copy them to Drive, before the session ends.
+
+### Locally
+
+Run a pipeline from inside its folder, pointing it at the corpus and the benchmark:
 
 ```bash
 cd pipelines/redeep            # or verifier, halucheck
